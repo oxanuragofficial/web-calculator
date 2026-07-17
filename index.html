@@ -4,51 +4,85 @@
 <style>
 .box1 {
   display: grid;
-  width: 300px;
-  background-color: bisque;
+  width: 600px;
+  background-color:white;
   grid-template-columns: repeat(4, 1fr);
   padding: 20px;
+  border: 2px solid black;
+  gap: 10px; 
+  border: 3px solid black;
 }
 .screen {
   grid-column: 1/5;
-  background-color: black;
+  background-color:black;
   height: 100px;
   color: white;
   text-align: right;
+  align-content: center;
+  justify-content: center;
   font-size: 50px;
   padding-right: 10px;
+  margin-bottom: 10px; 
+  border: 2px solid black;
 }
 .btn {
   height: 60px;
   font-size: 30px;
   background-color: orange;
+  border: 2px solid black;
+  cursor: pointer;
+  border-bottom: 4px solid #cc7a00;
+  transition: transform 0.05s ease, border-bottom 0.05s ease;
+}
+.btn:active {
+  transform: translateY(2px);
+  border-bottom: 2px solid #cc7a00;
 }
 .btn2 {
   height: 60px;
   font-size: 30px;
   background-color: gray;
+  border: 2px solid black;
+  text-align: center;
+  cursor: pointer;
+  border-bottom: 4px solid #5a5a5a;
+  transition: transform 0.05s ease, border-bottom 0.05s ease;
+}
+.btn2:active {
+  transform: translateY(2px);
+  border-bottom: 2px solid #5a5a5a;
 }
 .btn3 {
   grid-column: 4;
-  grid-row: 3 / span 5;
-  background-color: red;
+  grid-row: 4 / span 5;
+  background-color:green;
   font-size: 50px;
+  height: 92%; 
+  border: 2px solid black;
+  cursor: pointer;
+  border-bottom: 4px solid #004d00;
+  transition: transform 0.05s ease, border-bottom 0.05s ease;
+}
+.btn3:active {
+  transform: translateY(2px);
+  border-bottom: 2px solid #004d00;
 }
 body{
   align-items: center;
   align-content: center;
   justify-content: center;
   display: flex;
-  
+  padding-top: 10%;
+  background-color: white;
 }
 </style>
 </head>
 <body>
 
 <div class="box1">
-  <div class="screen" id="view">0</div>
+  <div class="screen" id="view" value="0">0</div>
   
-  <button class="btn2">AC</button>
+  <button class="btn2">+</button>
   <button class="btn2">/</button>
   <button class="btn2">*</button>
   <button class="btn2">-</button>
@@ -56,20 +90,78 @@ body{
   <button class="btn">1</button>
   <button class="btn">2</button>
   <button class="btn">3</button>
-  <button class="btn3">=</button>
+  <button class="btn" id="back" style="background-color: red; border-bottom: 4px solid #b30000;">&#9003</button>
   
   <button class="btn">4</button>
   <button class="btn">5</button>
   <button class="btn">6</button>
+  <button class="btn3">=</button>
   
   <button class="btn">7</button>
   <button class="btn">8</button>
   <button class="btn">9</button>
   
-  <button class="btn">+</button>
+  
+  <button class="btn" id="clearBtn" style="background-color: #ff3333; border-bottom: 4px solid #b30000; color: white;">AC</button>
   <button class="btn">0</button>
   <button class="btn">.</button>
 </div>
 
 </body>
+<script>
+  let btn2 = document.querySelectorAll(".btn2");
+  let btn = document.querySelectorAll(".btn");
+  let btn3 = document.querySelector(".btn3"); 
+  let screen = document.getElementById("view");
+  let backBtn = document.getElementById("back");
+  let clearBtn = document.getElementById("clearBtn");
+
+  let total = "";
+
+
+  btn.forEach((b) => {
+    b.addEventListener("click", () => {
+  
+      if (b.id !== "back" && b.id !== "clearBtn") {
+        total += b.innerText;
+        screen.innerText = total;
+      }
+    }); 
+  });
+
+
+  btn2.forEach((b) => {
+    b.addEventListener("click", () => {
+      total += b.innerText; 
+      screen.innerText = total;
+    });
+  });
+  
+
+  backBtn.addEventListener("click", () => {
+    if (total.length > 0) {
+      total = total.slice(0, -1); 
+      if (total === "") {
+        screen.innerText = "0";
+      } else {
+        screen.innerText = total;
+      }
+    }
+  });
+
+ 
+  clearBtn.addEventListener("click", () => {
+    total = "";
+    screen.innerText = "0";
+  });
+ 
+
+  btn3.addEventListener("click", () => {
+    if (total !== "") {
+      let result = eval(total);
+      screen.innerText = result;
+      total = result.toString(); 
+    }
+  });
+</script>
 </html>

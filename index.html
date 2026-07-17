@@ -1,167 +1,326 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Modern Calculator</title>
 <style>
-.box1 {
-  display: grid;
-  width: 600px;
-  background-color:white;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 20px;
-  border: 2px solid black;
-  gap: 10px; 
-  border: 3px solid black;
-}
-.screen {
-  grid-column: 1/5;
-  background-color:black;
-  height: 100px;
-  color: white;
-  text-align: right;
-  align-content: center;
-  justify-content: center;
-  font-size: 50px;
-  padding-right: 10px;
-  margin-bottom: 10px; 
-  border: 2px solid black;
-}
-.btn {
-  height: 60px;
-  font-size: 30px;
-  background-color: orange;
-  border: 2px solid black;
-  cursor: pointer;
-  border-bottom: 4px solid #cc7a00;
-  transition: transform 0.05s ease, border-bottom 0.05s ease;
-}
-.btn:active {
-  transform: translateY(2px);
-  border-bottom: 2px solid #cc7a00;
-}
-.btn2 {
-  height: 60px;
-  font-size: 30px;
-  background-color: gray;
-  border: 2px solid black;
-  text-align: center;
-  cursor: pointer;
-  border-bottom: 4px solid #5a5a5a;
-  transition: transform 0.05s ease, border-bottom 0.05s ease;
-}
-.btn2:active {
-  transform: translateY(2px);
-  border-bottom: 2px solid #5a5a5a;
-}
-.btn3 {
-  grid-column: 4;
-  grid-row: 4 / span 5;
-  background-color:green;
-  font-size: 50px;
-  height: 92%; 
-  border: 2px solid black;
-  cursor: pointer;
-  border-bottom: 4px solid #004d00;
-  transition: transform 0.05s ease, border-bottom 0.05s ease;
-}
-.btn3:active {
-  transform: translateY(2px);
-  border-bottom: 2px solid #004d00;
-}
-body{
-  align-items: center;
-  align-content: center;
-  justify-content: center;
-  display: flex;
-  padding-top: 10%;
-  background-color: white;
-}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    padding: 20px;
+  }
+
+  /* Real Premium Calculator Body */
+  .calculator-box {
+    display: grid;
+    width: 100%;
+    max-width: 400px;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    grid-template-columns: repeat(4, 1fr);
+    padding: 25px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    gap: 15px; 
+  }
+
+  /* Cinematic Premium Screen */
+  .screen {
+    grid-column: 1 / 5;
+    background: rgba(15, 23, 42, 0.8);
+    height: 120px;
+    color: #f8fafc;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 55px;
+    font-weight: 300;
+    padding: 0 20px;
+    margin-bottom: 10px; 
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Small history text above main number */
+  .history {
+    font-size: 18px;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    height: 22px;
+    font-weight: 400;
+  }
+
+  /* Base Button Styling */
+  button {
+    height: 70px;
+    font-size: 26px;
+    font-weight: 500;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+  }
+
+  button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Action Buttons (Top Row: AC, C, ⌫, %) */
+  .btn-action {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.2);
+  }
+  .btn-action:hover {
+    background: rgba(239, 68, 68, 0.25);
+  }
+
+  /* Utility Buttons (%, ±) */
+  .btn-util {
+    background: rgba(241, 245, 249, 0.08);
+    color: #cbd5e1;
+  }
+
+  /* Operator Buttons (+, -, *, /) */
+  .btn-operator {
+    background: #ea580c;
+    color: white;
+    border-color: #c2410c;
+    font-size: 30px;
+  }
+  .btn-operator:hover {
+    background: #f97316;
+  }
+
+  /* Equals Button (Spans 2 rows vertically for a professional look) */
+  .btn-equals {
+    grid-column: 4;
+    grid-row: 5 / span 2;
+    background: #16a34a;
+    border-color: #15803d;
+    height: 100%;
+    font-size: 36px;
+  }
+  .btn-equals:hover {
+    background: #22c55e;
+  }
+
+  /* Zero Button spans 2 columns horizontally */
+  .btn-zero {
+    grid-column: 1 / span 2;
+  }
 </style>
 </head>
 <body>
 
-<div class="box1">
-  <div class="screen" id="view" value="0">0</div>
+<div class="calculator-box">
+  <!-- Screen with mini-history track -->
+  <div class="screen">
+    <div class="history" id="history"></div>
+    <div id="view">0</div>
+  </div>
   
-  <button class="btn2">+</button>
-  <button class="btn2">/</button>
-  <button class="btn2">*</button>
-  <button class="btn2">-</button>
+  <!-- Row 1: Memory & Clears -->
+  <button class="btn-action" id="clearAll">AC</button>
+  <button class="btn-action" id="clear">C</button>
+  <button class="btn-action" id="back">&#9003;</button>
+  <button class="btn-operator" data-val="/">&divide;</button>
   
-  <button class="btn">1</button>
-  <button class="btn">2</button>
-  <button class="btn">3</button>
-  <button class="btn" id="back" style="background-color: red; border-bottom: 4px solid #b30000;">&#9003</button>
+  <!-- Row 2: Numbers & Basic Ops -->
+  <button class="btn-num" data-val="7">7</button>
+  <button class="btn-num" data-val="8">8</button>
+  <button class="btn-num" data-val="9">9</button>
+  <button class="btn-operator" data-val="*">&times;</button>
   
-  <button class="btn">4</button>
-  <button class="btn">5</button>
-  <button class="btn">6</button>
-  <button class="btn3">=</button>
+  <!-- Row 3 -->
+  <button class="btn-num" data-val="4">4</button>
+  <button class="btn-num" data-val="5">5</button>
+  <button class="btn-num" data-val="6">6</button>
+  <button class="btn-operator" data-val="-">&minus;</button>
   
-  <button class="btn">7</button>
-  <button class="btn">8</button>
-  <button class="btn">9</button>
+  <!-- Row 4 -->
+  <button class="btn-num" data-val="1">1</button>
+  <button class="btn-num" data-val="2">2</button>
+  <button class="btn-num" data-val="3">3</button>
+  <button class="btn-operator" data-val="+">+</button>
   
-  
-  <button class="btn" id="clearBtn" style="background-color: #ff3333; border-bottom: 4px solid #b30000; color: white;">AC</button>
-  <button class="btn">0</button>
-  <button class="btn">.</button>
+  <!-- Row 5 -->
+  <button class="btn-num btn-zero" data-val="0">0</button>
+  <button class="btn-num" data-val=".">.</button>
+  <button class="btn-equals" id="equals">=</button>
 </div>
 
-</body>
 <script>
-  let btn2 = document.querySelectorAll(".btn2");
-  let btn = document.querySelectorAll(".btn");
-  let btn3 = document.querySelector(".btn3"); 
-  let screen = document.getElementById("view");
-  let backBtn = document.getElementById("back");
-  let clearBtn = document.getElementById("clearBtn");
+  const screen = document.getElementById("view");
+  const historyScreen = document.getElementById("history");
+  const numButtons = document.querySelectorAll(".btn-num");
+  const opButtons = document.querySelectorAll(".btn-operator");
+  const clearAllBtn = document.getElementById("clearAll");
+  const clearBtn = document.getElementById("clear");
+  const backBtn = document.getElementById("back");
+  const equalsBtn = document.getElementById("equals");
 
-  let total = "";
+  let currentInput = "";
+  let fullExpression = "";
+  let isCalculated = false;
 
+  // Append numbers and decimals
+  numButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const val = button.getAttribute("data-val");
 
-  btn.forEach((b) => {
-    b.addEventListener("click", () => {
-  
-      if (b.id !== "back" && b.id !== "clearBtn") {
-        total += b.innerText;
-        screen.innerText = total;
+      if (isCalculated) {
+        currentInput = "";
+        fullExpression = "";
+        historyScreen.innerText = "";
+        isCalculated = false;
       }
-    }); 
-  });
 
+      // Prevent multiple decimals
+      if (val === "." && currentInput.includes(".")) return;
+      // Prevent multiple leading zeros
+      if (val === "0" && currentInput === "0") return;
 
-  btn2.forEach((b) => {
-    b.addEventListener("click", () => {
-      total += b.innerText; 
-      screen.innerText = total;
+      if (currentInput === "0" && val !== ".") {
+        currentInput = val;
+      } else {
+        currentInput += val;
+      }
+
+      fullExpression += val;
+      screen.innerText = currentInput;
     });
   });
-  
 
-  backBtn.addEventListener("click", () => {
-    if (total.length > 0) {
-      total = total.slice(0, -1); 
-      if (total === "") {
-        screen.innerText = "0";
-      } else {
-        screen.innerText = total;
+  // Append Operators
+  opButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const op = button.getAttribute("data-val");
+      isCalculated = false;
+
+      if (fullExpression === "" && currentInput === "") {
+        if (op === "-") { // Allow negative numbers at start
+          currentInput = "-";
+          fullExpression = "-";
+          screen.innerText = "-";
+          return;
+        }
+        return;
       }
+
+      // If last char is operator, replace it instead of adding new one
+      const lastChar = fullExpression.trim().slice(-1);
+      if (["+", "-", "*", "/"].includes(lastChar) && currentInput === "") {
+        fullExpression = fullExpression.trim().slice(0, -1) + op;
+        historyScreen.innerText = fullExpression;
+        return;
+      }
+
+      fullExpression += " " + op + " ";
+      historyScreen.innerText = fullExpression;
+      currentInput = "";
+    });
+  });
+
+  // Backspace (Delete last digit)
+  backBtn.addEventListener("click", () => {
+    if (isCalculated) return;
+    
+    if (currentInput.length > 0) {
+      currentInput = currentInput.slice(0, -1);
+      fullExpression = fullExpression.trim().slice(0, -1);
+      screen.innerText = currentInput === "" ? "0" : currentInput;
     }
   });
 
- 
+  // Clear current entry only (C)
   clearBtn.addEventListener("click", () => {
-    total = "";
+    if (isCalculated) {
+      clearAll();
+      return;
+    }
+    fullExpression = fullExpression.substring(0, fullExpression.length - currentInput.length);
+    currentInput = "";
     screen.innerText = "0";
   });
- 
 
-  btn3.addEventListener("click", () => {
-    if (total !== "") {
-      let result = eval(total);
+  // Clear Everything (AC)
+  function clearAll() {
+    currentInput = "";
+    fullExpression = "";
+    screen.innerText = "0";
+    historyScreen.innerText = "";
+    isCalculated = false;
+  }
+  clearAllBtn.addEventListener("click", clearAll);
+
+  // Calculate Result
+  equalsBtn.addEventListener("click", () => {
+    if (fullExpression === "") return;
+
+    try {
+      // Direct clean evaluation
+      let finalExpression = fullExpression.trim();
+      let result = eval(finalExpression);
+
+      // Handle Division by Zero or invalid floats
+      if (!isFinite(result)) {
+        screen.innerText = "Error";
+        currentInput = "";
+        fullExpression = "";
+        return;
+      }
+
+      // Round long decimal places to prevent overflow
+      if (result.toString().includes('.') && result.toString().split('.')[1].length > 6) {
+        result = parseFloat(result.toFixed(6));
+      }
+
+      historyScreen.innerText = fullExpression + " =";
       screen.innerText = result;
-      total = result.toString(); 
+      
+      // Seed results for immediate next chain operation
+      fullExpression = result.toString();
+      currentInput = result.toString();
+      isCalculated = true;
+    } catch (error) {
+      screen.innerText = "Error";
+      currentInput = "";
+      fullExpression = "";
     }
   });
 </script>
+</body>
 </html>

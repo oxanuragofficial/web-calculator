@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+<style>
+.box1 {
+  display: grid;
+  width: 300px;
+  background-color: bisque;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 20px;
+}
+.screen {
+  grid-column: 1/5;
+  background-color: black;
+  height: 100px;
+  color: white;
+  text-align: right;
+  font-size: 50px;
+  padding-right: 10px;
+}
+.btn {
+  height: 60px;
+  font-size: 30px;
+  background-color: orange;
+}
+.btn2 {
+  height: 60px;
+  font-size: 30px;
+  background-color: gray;
+}
+.btn3 {
+  grid-column: 4;
+  grid-row: 3 / span 5;
+  background-color: red;
+  font-size: 50px;
+}
+body{
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  display: flex;
+  
+}
+</style>
+</head>
+<body>
+
+<div class="box1">
+  <div class="screen" id="view">0</div>
+  
+  <button class="btn2">AC</button>
+  <button class="btn2">/</button>
+  <button class="btn2">*</button>
+  <button class="btn2">-</button>
+  
+  <button class="btn">1</button>
+  <button class="btn">2</button>
+  <button class="btn">3</button>
+  <button class="btn3">=</button>
+  
+  <button class="btn">4</button>
+  <button class="btn">5</button>
+  <button class="btn">6</button>
+  
+  <button class="btn">7</button>
+  <button class="btn">8</button>
+  <button class="btn">9</button>
+  
+  <button class="btn">+</button>
+  <button class="btn">0</button>
+  <button class="btn">.</button>
+</div>
+
+</body>
+</html>
